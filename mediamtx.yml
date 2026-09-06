@@ -1,0 +1,19 @@
+# MediaMTX Configuration for IBVAP Development
+# Documentation: https://github.com/bluenviron/mediamtx
+
+# Log level (debug, info, warn, error)
+logLevel: info
+
+# RTSP server settings
+rtsp: true
+rtspAddress: :8554
+
+# Disable unused protocols
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+
+# Allow any source to publish
+paths:
+  all_others:

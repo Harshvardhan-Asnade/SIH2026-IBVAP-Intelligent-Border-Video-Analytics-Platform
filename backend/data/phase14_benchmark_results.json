@@ -1,0 +1,251 @@
+{
+  "timestamp": "2026-09-04 18:26:37",
+  "hardware": {
+    "platform": "darwin",
+    "mps_available": true,
+    "cuda_available": false,
+    "cpu_cores": 10
+  },
+  "pure_mps": {
+    "N": {
+      "variant": "N",
+      "device": "mps",
+      "file_size_mb": 5.29,
+      "params_m": 2.57,
+      "model_load_ms": 201.99,
+      "batch_latency_ms": 56.87,
+      "frame_latency_ms": 14.22,
+      "pure_fps": 70.33
+    },
+    "S": {
+      "variant": "S",
+      "device": "mps",
+      "file_size_mb": 19.48,
+      "params_m": 10.01,
+      "model_load_ms": 203.84,
+      "batch_latency_ms": 133.66,
+      "frame_latency_ms": 33.41,
+      "pure_fps": 29.93
+    },
+    "M": {
+      "variant": "M",
+      "device": "mps",
+      "file_size_mb": 42.21,
+      "params_m": 21.9,
+      "model_load_ms": 239.14,
+      "batch_latency_ms": 405.64,
+      "frame_latency_ms": 101.41,
+      "pure_fps": 9.86
+    },
+    "L": {
+      "variant": "L",
+      "device": "mps",
+      "file_size_mb": 50.75,
+      "params_m": 26.3,
+      "model_load_ms": 330.26,
+      "batch_latency_ms": 455.33,
+      "frame_latency_ms": 113.83,
+      "pure_fps": 8.78
+    }
+  },
+  "pure_cpu": {
+    "N": {
+      "variant": "N",
+      "device": "cpu",
+      "file_size_mb": 5.29,
+      "params_m": 2.57,
+      "model_load_ms": 39.88,
+      "batch_latency_ms": 168.45,
+      "frame_latency_ms": 42.11,
+      "pure_fps": 23.75
+    },
+    "S": {
+      "variant": "S",
+      "device": "cpu",
+      "file_size_mb": 19.48,
+      "params_m": 10.01,
+      "model_load_ms": 42.56,
+      "batch_latency_ms": 371.9,
+      "frame_latency_ms": 92.97,
+      "pure_fps": 10.76
+    },
+    "M": {
+      "variant": "M",
+      "device": "cpu",
+      "file_size_mb": 42.21,
+      "params_m": 21.9,
+      "model_load_ms": 54.44,
+      "batch_latency_ms": 853.05,
+      "frame_latency_ms": 213.26,
+      "pure_fps": 4.69
+    },
+    "L": {
+      "variant": "L",
+      "device": "cpu",
+      "file_size_mb": 50.75,
+      "params_m": 26.3,
+      "model_load_ms": 70.13,
+      "batch_latency_ms": 1153.71,
+      "frame_latency_ms": 288.43,
+      "pure_fps": 3.47
+    }
+  },
+  "pipeline": {
+    "N": {
+      "variant": "N",
+      "job_id": "phase14-bench-n-fcdd22",
+      "wall_time_sec": 23.19,
+      "source_duration_sec": 18.38,
+      "processed_frames": 550,
+      "processing_fps": 23.72,
+      "avg_inference_fps": 11.9,
+      "realtime_factor": 0.79,
+      "total_detections": 1630,
+      "unique_tracks": 361,
+      "persons_detected": 110,
+      "vehicles_detected": 251,
+      "intrusion_events": 344,
+      "avg_track_length": 4.52,
+      "timeline_events_count": 752,
+      "peak_mem_mb": 1515.48,
+      "mem_delta_mb": 25.0
+    },
+    "S": {
+      "variant": "S",
+      "job_id": "phase14-bench-s-7cc202",
+      "wall_time_sec": 37.6,
+      "source_duration_sec": 18.38,
+      "processed_frames": 550,
+      "processing_fps": 14.63,
+      "avg_inference_fps": 7.3,
+      "realtime_factor": 0.49,
+      "total_detections": 3329,
+      "unique_tracks": 652,
+      "persons_detected": 186,
+      "vehicles_detected": 466,
+      "intrusion_events": 563,
+      "avg_track_length": 5.11,
+      "timeline_events_count": 1284,
+      "peak_mem_mb": 1516.34,
+      "mem_delta_mb": 25.0
+    },
+    "M": {
+      "variant": "M",
+      "job_id": "phase14-bench-m-962b51",
+      "wall_time_sec": 55.3,
+      "source_duration_sec": 18.38,
+      "processed_frames": 550,
+      "processing_fps": 9.95,
+      "avg_inference_fps": 5.0,
+      "realtime_factor": 0.33,
+      "total_detections": 5470,
+      "unique_tracks": 819,
+      "persons_detected": 270,
+      "vehicles_detected": 549,
+      "intrusion_events": 958,
+      "avg_track_length": 6.68,
+      "timeline_events_count": 1862,
+      "peak_mem_mb": 1516.34,
+      "mem_delta_mb": 25.0
+    },
+    "L": {
+      "variant": "L",
+      "job_id": "phase14-bench-l-28565c",
+      "wall_time_sec": 69.61,
+      "source_duration_sec": 18.38,
+      "processed_frames": 550,
+      "processing_fps": 7.9,
+      "avg_inference_fps": 4.0,
+      "realtime_factor": 0.26,
+      "total_detections": 5433,
+      "unique_tracks": 797,
+      "persons_detected": 263,
+      "vehicles_detected": 534,
+      "intrusion_events": 880,
+      "avg_track_length": 6.82,
+      "timeline_events_count": 1749,
+      "peak_mem_mb": 1516.34,
+      "mem_delta_mb": 25.0
+    }
+  },
+  "anpr": {
+    "N": {
+      "variant": "N",
+      "ground_truth": "AB12CD3456",
+      "frames_evaluated": 60,
+      "plates_read": 60,
+      "detected_plates": [
+        "AB12CD3456"
+      ],
+      "exact_match_found": true,
+      "best_ocr_confidence": 0.99
+    },
+    "S": {
+      "variant": "S",
+      "ground_truth": "AB12CD3456",
+      "frames_evaluated": 60,
+      "plates_read": 60,
+      "detected_plates": [
+        "AB12CD3456"
+      ],
+      "exact_match_found": true,
+      "best_ocr_confidence": 0.99
+    },
+    "M": {
+      "variant": "M",
+      "ground_truth": "AB12CD3456",
+      "frames_evaluated": 60,
+      "plates_read": 60,
+      "detected_plates": [
+        "AB12CD3456"
+      ],
+      "exact_match_found": true,
+      "best_ocr_confidence": 0.99
+    },
+    "L": {
+      "variant": "L",
+      "ground_truth": "AB12CD3456",
+      "frames_evaluated": 60,
+      "plates_read": 60,
+      "detected_plates": [
+        "AB12CD3456"
+      ],
+      "exact_match_found": true,
+      "best_ocr_confidence": 0.99
+    }
+  },
+  "scores": {
+    "N": {
+      "speed_score_25": 22.9,
+      "detection_score_25": 7.4,
+      "tracking_score_20": 13.3,
+      "anpr_score_15": 10.9,
+      "efficiency_score_15": 15.0,
+      "total_score_100": 69.5
+    },
+    "S": {
+      "speed_score_25": 11.3,
+      "detection_score_25": 15.2,
+      "tracking_score_20": 15.0,
+      "anpr_score_15": 13.8,
+      "efficiency_score_15": 10.3,
+      "total_score_100": 65.6
+    },
+    "M": {
+      "speed_score_25": 5.4,
+      "detection_score_25": 25.0,
+      "tracking_score_20": 19.6,
+      "anpr_score_15": 15.0,
+      "efficiency_score_15": 2.8,
+      "total_score_100": 67.8
+    },
+    "L": {
+      "speed_score_25": 4.5,
+      "detection_score_25": 24.8,
+      "tracking_score_20": 20.0,
+      "anpr_score_15": 14.8,
+      "efficiency_score_15": 0.0,
+      "total_score_100": 64.1
+    }
+  }
+}

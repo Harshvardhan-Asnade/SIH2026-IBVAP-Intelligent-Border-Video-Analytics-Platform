@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', Consolas, Menlo, monospace;
+
+  /* Material 3 Light Palette — IBVAP Olive Theme */
+  --color-primary: #5F7F24;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E4EFC8;
+  --color-on-primary-container: #1B260D;
+
+  --color-secondary: #586249;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #DCE7C8;
+  --color-on-secondary-container: #151E0B;
+
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #D9DDD6;
+  --color-surface-bright: #F8F9F6;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F5F0;
+  --color-surface-container: #EEF1EC;
+  --color-surface-container-high: #E7EAE5;
+  --color-surface-container-highest: #E1E4DF;
+
+  --color-background: #F8F9F6;
+  --color-on-background: #1A1C19;
+  --color-on-surface: #1A1C19;
+  --color-on-surface-variant: #44483E;
+
+  --color-outline: #747970;
+  --color-outline-variant: #C4C8C0;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --color-warning: #8A5700;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFDDAF;
+  --color-on-warning-container: #2C1600;
+
+  --color-info: #386A8F;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #CCE5FF;
+  --color-on-info-container: #001E31;
+
+  --color-success: #286B3A;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #ABF5B4;
+  --color-on-success-container: #00210A;
+}
+
+body {
+  margin: 0;
+  background-color: #F8F9F6;
+  color: #1A1C19;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material 3 Elevation System */
+.m3-elevation-0 {
+  box-shadow: none;
+}
+
+.m3-elevation-1 {
+  box-shadow: 0 1px 3px 1px rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.m3-elevation-2 {
+  box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.m3-elevation-3 {
+  box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.07), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+}
+
+.m3-elevation-4 {
+  box-shadow: 0 6px 12px 4px rgba(0, 0, 0, 0.08), 0 2px 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Material 3 Standard Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4C8C0;
+  border-radius: 9999px;
+  border: 2px solid #F3F5F0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A0A59C;
+}
+
+/* Material 3 Surface Card Helper */
+.m3-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(196, 200, 192, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-card:hover {
+  border-color: rgba(116, 121, 112, 0.5);
+  box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.m3-card-tonal {
+  background-color: #EEF1EC;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-card-tonal:hover {
+  background-color: #E7EAE5;
+}

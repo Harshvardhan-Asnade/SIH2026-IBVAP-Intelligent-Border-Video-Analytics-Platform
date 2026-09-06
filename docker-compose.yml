@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ibvap
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mediamtx:
+    image: bluenviron/mediamtx:latest-ffmpeg
+    ports:
+      - "8554:8554"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    healthcheck:
+      test: ["CMD", "sh", "-c", "nc -z localhost 8554 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  publisher:
+    build:
+      context: ./publisher
+    volumes:
+      - ./data/videos:/videos:ro
+    environment:
+      - MEDIAMTX_HOST=mediamtx
+      - MEDIAMTX_PORT=8554
+    depends_on:
+      mediamtx:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ibvap_evidence:/data/evidence
+      - ibvap_models:/data/models
+    environment:
+      - ENVIRONMENT=development
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/ibvap
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - MEDIAMTX_RTSP_HOST=mediamtx
+      - MEDIAMTX_RTSP_PORT=8554
+      - RTSP_RECONNECT_INITIAL_DELAY=1.0
+      - RTSP_RECONNECT_MAX_DELAY=30.0
+      - STREAM_TARGET_FPS=15
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  ibvap_evidence:
+  ibvap_models:

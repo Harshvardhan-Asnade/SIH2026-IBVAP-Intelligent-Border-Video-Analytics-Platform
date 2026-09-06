@@ -1,0 +1,28 @@
+
+
+
+
+cd frontend
+npm run dev
+
+
+
+
+cd "/Users/harshvardhan/Developer/IBVAP — Intelligent Border Video Analytics Platform"
+./backend/.venv/bin/uvicorn app.main:app --app-dir backend --reload --port 8000
+ 
+
+
+
+
+    cd /Users/harshvardhan/Developer/IBVAP — Intelligent Border Video Analytics Platform
+    cd officer-app
+    npm run dev
+
+
+
+
+(Optional) Live RTSP Surveillance / Webcam Demo
+# If you have mediamtx binary installed:
+./mediamtx
+./scripts/webcam/start_webcam.sh

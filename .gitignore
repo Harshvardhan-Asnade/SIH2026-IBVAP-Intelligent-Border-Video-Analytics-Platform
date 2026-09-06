@@ -1,0 +1,224 @@
+# ==============================================================================
+# IBVAP — Intelligent Border Video Analytics Platform (.gitignore)
+# Production-quality Git Ignore Configuration
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Python & Virtual Environments
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Testing & Coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# ------------------------------------------------------------------------------
+# 2. Environment Variables, Secrets & Certificates
+# ------------------------------------------------------------------------------
+.env
+.env.*
+*.env
+backend/.env
+frontend/.env
+
+# Whitelist safe configuration templates
+!.env.example
+!.env.template
+!backend/.env.example
+!frontend/.env.example
+
+# Keys, Certificates, and Credentials
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.csr
+auto.key
+auto.crt
+credentials.json
+secrets/
+*.secret
+
+# ------------------------------------------------------------------------------
+# 3. SQLite & Local Databases
+# ------------------------------------------------------------------------------
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/ibvap.db
+backend/ibvap.db-wal
+backend/ibvap.db-shm
+*.bak
+
+# Ensure Alembic migrations are NEVER ignored
+!backend/alembic/versions/
+!backend/alembic/versions/*.py
+
+# ------------------------------------------------------------------------------
+# 4. AI / ML Generated Artifacts & Training Outputs
+# ------------------------------------------------------------------------------
+runs/
+weights/
+wandb/
+.tensorboard/
+experiments/
+checkpoints/
+*.onnx
+*.engine
+*.tflite
+data/models/cache/
+
+# Preserve distributed YOLO26 production models
+!yolo26s.pt
+!yolo26m.pt
+!yolo26n.pt
+!yolo26l.pt
+!backend/yolo26s.pt
+!backend/yolo26m.pt
+!backend/yolo26n.pt
+!backend/yolo26l.pt
+!data/models/README.md
+
+# ------------------------------------------------------------------------------
+# 5. Media, Uploads, Dynamic Crops & Evidence
+# ------------------------------------------------------------------------------
+uploads/
+outputs/
+backend/data/uploads/
+backend/data/outputs/
+backend/data/anpr/
+backend/app/static/evidence/
+backend/static/evidence/
+data/anpr/
+data/crops/
+data/faces/crops/
+data/faces/unknown/
+data/uploads/
+data/outputs/
+data/evidence/
+
+# Preserve committed source video fixtures, gallery portraits & assets
+!data/videos/
+!data/videos/**
+!data/faces/gallery/
+!data/faces/gallery/**
+!frontend/src/assets/**
+
+# ------------------------------------------------------------------------------
+# 6. Runtime, Logs & Temporary Files
+# ------------------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+runtime/
+*.pid
+*.seed
+*.pid.lock
+*.sock
+
+# ------------------------------------------------------------------------------
+# 7. Frontend Dependencies & Build Artifacts
+# ------------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/coverage/
+
+# Preserve frontend source & configuration files
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+
+# ------------------------------------------------------------------------------
+# 8. Operating System & IDE Artifacts
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE Files
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ------------------------------------------------------------------------------
+# 9. Reports & Ephemeral Scratch Scripts
+# ------------------------------------------------------------------------------
+reports/
+exports/
+benchmarks/output/
+*.pdf
+scratch/audit_*.py
+scratch/test_*.py
+scratch/verify_*.py
+scratch/diag.py
+scratch/smoke_*.py
+scratch/clean_*.py
+scratch/dummy.txt
+
+IBVAP_PIPELINE_ARCHITECTURE_AND_SIH_PPT.md

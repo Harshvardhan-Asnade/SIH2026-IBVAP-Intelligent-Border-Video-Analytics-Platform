@@ -1,0 +1,946 @@
+# IBVAP — FULL SIH PROBLEM STATEMENT FEATURE AUDIT
+## Requirement → Implementation → Runtime Verification
+
+You are working on the existing IBVAP
+(Intelligent Border Video Analytics Platform).
+
+DO NOT implement a new phase yet.
+
+Your ONLY task is to perform a complete audit of the current IBVAP system against the FULL SIH Problem Statement and Expected Solution.
+
+The goal is NOT to prove that features exist in code.
+
+The goal is to determine:
+
+1. Does the feature exist?
+2. Is it actually connected to the application?
+3. Does it actually execute?
+4. Does it produce the expected output?
+5. Does it work through the UI/API/runtime?
+6. If it does not work, exactly what is missing or broken?
+
+Do not mark a feature PASS simply because:
+- a Python class exists
+- an API endpoint exists
+- a database table exists
+- a frontend component exists
+- a test is mocked
+- code imports successfully
+
+A feature is PASS only when there is sufficient evidence that the feature actually works.
+
+---
+
+# PART 1 — FULL SIH PROBLEM STATEMENT
+
+Audit IBVAP against ALL of the following required capabilities:
+
+## A. Human Detection and Tracking
+
+Requirement:
+
+- Human detection
+- Human tracking
+
+Verify:
+
+- YOLO26S detects humans
+- YOLO26M detects humans
+- DetectionResult is generated
+- ByteTrack assigns track IDs
+- Track IDs persist across frames
+- Trajectories are generated
+- Tracking works with live input
+- Tracking works with uploaded video
+
+Test using real video where possible.
+
+Report:
+
+Detection:
+PASS / PARTIAL / FAIL
+
+Tracking:
+PASS / PARTIAL / FAIL
+
+Evidence:
+- model
+- number of detections
+- number of tracks
+- sample track IDs
+- runtime result
+
+---
+
+# B. Vehicle Detection and Classification
+
+Requirement:
+
+- Vehicle detection
+- Vehicle classification
+
+Verify:
+
+- vehicles are detected
+- vehicle classes are correctly represented
+- classes include the supported vehicle categories
+- bounding boxes are generated
+- vehicle detection works with YOLO26S
+- vehicle detection works with YOLO26M
+- vehicle tracking works
+- results reach downstream systems
+
+IMPORTANT:
+
+Do not interpret "vehicle detected" as "vehicle classification works."
+
+Verify the actual class information.
+
+Report:
+
+Detection:
+PASS / PARTIAL / FAIL
+
+Classification:
+PASS / PARTIAL / FAIL
+
+---
+
+# C. Face Detection
+
+Requirement:
+
+- Face detection
+
+Verify separately:
+
+1. Face detection
+2. Face embedding generation
+3. Face identity matching
+
+Do NOT treat face recognition as automatically proving face detection.
+
+Use an actual face image/video where possible.
+
+Verify:
+
+- face is detected
+- face bounding box exists
+- embedding is generated
+- enrolled identity can be recognized
+- unknown face is handled correctly
+
+Report each separately.
+
+---
+
+# D. Facial Recognition
+
+Requirement:
+
+- Facial recognition
+
+Verify:
+
+Enrollment:
+PASS / FAIL
+
+Embedding:
+PASS / FAIL
+
+Recognition:
+PASS / FAIL
+
+Unknown-person handling:
+PASS / FAIL
+
+Live recognition:
+PASS / FAIL
+
+Recorded-video recognition:
+PASS / FAIL
+
+Use consenting test subjects only.
+
+Do not fabricate recognition results.
+
+---
+
+# E. ANPR
+
+Requirement:
+
+- Automatic Number Plate Recognition
+
+Audit the COMPLETE ANPR pipeline:
+
+Vehicle detection
+→ Vehicle crop
+→ Plate detection
+→ Plate crop
+→ Image preprocessing
+→ OCR
+→ Validation
+→ Temporal aggregation
+→ Track association
+→ Database record
+→ Search
+→ UI
+
+Test with an actual controlled vehicle/plate video.
+
+Verify:
+
+- plate region detected
+- OCR runs
+- valid plate recognized
+- invalid/noisy OCR rejected
+- plate associated with vehicle track
+- duplicate suppression works
+- record stored
+- record searchable
+- UI displays result
+
+Do NOT mark ANPR PASS because the OCR service exists.
+
+Report:
+
+Plate detection:
+PASS / FAIL
+
+OCR:
+PASS / FAIL
+
+Validation:
+PASS / FAIL
+
+Track association:
+PASS / FAIL
+
+Persistence:
+PASS / FAIL
+
+Search:
+PASS / FAIL
+
+End-to-end ANPR:
+PASS / PARTIAL / FAIL
+
+---
+
+# F. Virtual Fence Intrusion Detection
+
+Requirement:
+
+- Virtual fence intrusion detection
+
+Verify the COMPLETE workflow:
+
+Camera/video
+→ object detection
+→ tracking
+→ configured virtual fence
+→ object crossing
+→ intrusion event
+→ alert
+→ event log
+→ Command Center
+
+Test with an actual video where a person or vehicle crosses a configured boundary.
+
+Verify:
+
+- polygon zone works
+- line crossing works if supported
+- object enters zone
+- object exits zone
+- correct event generated
+- event has timestamp
+- event has camera/source
+- event has track ID
+- severity is correct
+- alert is generated
+- UI displays the alert
+
+Do not mark PASS from unit tests alone.
+
+---
+
+# G. Suspicious Activity Detection
+
+Requirement:
+
+- Suspicious activity detection
+
+Audit the actual Behavior Rule Engine.
+
+Identify all currently implemented behavior rules.
+
+For EACH rule:
+
+1. What is the rule?
+2. What input does it require?
+3. What conditions trigger it?
+4. Does it generate an Event?
+5. Does it generate an Alert?
+6. Is the rationale/explanation stored?
+7. Is it visible in the Command Center?
+
+Run real trajectory-based tests where possible.
+
+For example:
+
+- loitering
+- repeated zone entry
+- direction violation
+- rapid movement
+
+Report each individually:
+
+PASS / PARTIAL / FAIL
+
+Do not claim generic "AI suspicious activity" if the implementation is actually deterministic rules.
+
+---
+
+# H. Night-Time Movement Detection
+
+Requirement:
+
+- Night-time movement detection
+
+This MUST be audited separately.
+
+Do not assume general movement detection equals night-time movement detection.
+
+Verify whether IBVAP has an explicit mechanism to determine night conditions.
+
+Possible implementation mechanisms may include:
+
+- timestamp-based night mode
+- brightness/luminance analysis
+- camera day/night metadata
+- configurable night hours
+- dedicated night movement rule
+
+Determine what the current implementation actually does.
+
+Then perform a real test if possible.
+
+Required output:
+
+Night detection:
+PASS / PARTIAL / FAIL
+
+Night movement detection:
+PASS / PARTIAL / FAIL
+
+Night alert:
+PASS / PARTIAL / FAIL
+
+If this capability is NOT actually implemented, clearly state:
+
+"NOT IMPLEMENTED"
+
+Do NOT mark it PASS because normal movement detection works.
+
+---
+
+# I. Real-Time Alert Generation
+
+Requirement:
+
+- Real-time alert generation
+
+Verify:
+
+Detection/event
+→ EventService
+→ AlertService
+→ WebSocket
+→ Command Center
+
+Test a real live event.
+
+Verify:
+
+- event generated
+- alert generated
+- WebSocket message generated
+- frontend receives it
+- alert appears without page refresh
+- severity displayed
+- timestamp displayed
+- source/camera displayed
+- acknowledge works
+- resolve works
+
+Report latency if measurable.
+
+---
+
+# J. Event Logging
+
+Requirement:
+
+- Event logging
+
+Verify:
+
+- events are persisted
+- event types are correct
+- timestamps are correct
+- source type is correct
+- camera/analysis association works
+- track association works
+- severity exists
+- event status exists
+- acknowledged_at works
+- resolved_at works
+
+Test both:
+
+LIVE
+
+and
+
+VIDEO_ANALYSIS
+
+---
+
+# PART 2 — EXPECTED SOLUTION AUDIT
+
+The SIH Expected Solution states that the platform should leverage:
+
+- Artificial Intelligence
+- Machine Learning
+- Computer Vision
+- Video Analytics
+
+Verify how IBVAP actually uses each.
+
+Do not simply repeat terminology.
+
+Create an evidence-based mapping:
+
+Technology
+→ Actual IBVAP component
+→ Actual runtime usage
+→ Evidence
+
+---
+
+# PART 3 — EXISTING CCTV INFRASTRUCTURE
+
+Requirement:
+
+"software-defined surveillance platform capable of extracting actionable intelligence from existing CCTV infrastructure."
+
+Verify:
+
+## RTSP / CCTV
+
+- RTSP camera registration works
+- RTSP connection works
+- frames are received
+- reconnection works
+- AI processing works
+- events are generated
+- Command Center receives results
+
+Perform an actual RTSP smoke test if the environment has a valid camera.
+
+If no real RTSP camera is available, use the existing simulator/test stream and clearly label it as a simulation.
+
+Do NOT claim production CCTV verification if no actual CCTV stream was tested.
+
+---
+
+# PART 4 — WEBCAM
+
+Verify:
+
+Webcam
+→ YOLO26S
+→ tracking
+→ events
+→ frontend
+
+Confirm:
+
+AI Profile = LIVE_SURVEILLANCE
+
+Model = YOLO26S
+
+Actually run it.
+
+---
+
+# PART 5 — UPLOADED VIDEO
+
+Verify:
+
+Uploaded Video
+→ AI Profile selection
+→ YOLO26M default
+→ analysis
+→ tracking
+→ zones
+→ ANPR
+→ face recognition
+→ behavior
+→ events
+→ evidence
+
+Also verify that the user can intentionally choose:
+
+Live Surveillance → YOLO26S
+
+for uploaded video.
+
+---
+
+# PART 6 — TWO AI PROFILES
+
+Current approved architecture:
+
+## Profile 1
+
+Live Surveillance
+→ YOLO26S
+
+Default:
+
+- CCTV / RTSP
+- Webcam
+
+## Profile 2
+
+Forensic / High Accuracy
+→ YOLO26M
+
+Default:
+
+- Uploaded Video
+
+Verify:
+
+- only these two profiles are exposed
+- model mapping is correct
+- defaults are correct
+- profile selection works
+- model actually loaded matches selected profile
+- metadata reports correct model
+- downstream pipeline is shared
+
+Retired models:
+
+- YOLO26N
+- YOLO26L
+- YOLO26X
+
+must NOT be selectable in the operational product.
+
+Historical benchmark documentation may remain.
+
+---
+
+# PART 7 — COST-EFFECTIVENESS
+
+Requirement:
+
+"Eliminate dependence on expensive dedicated surveillance hardware."
+
+Audit architecture.
+
+Determine:
+
+- Does IBVAP run on commodity compute?
+- Does it require proprietary surveillance hardware?
+- Can it consume existing RTSP/IP cameras?
+- Can AI processing run on general-purpose hardware?
+- Are there unnecessary infrastructure dependencies?
+
+Do NOT claim that the system eliminates all hardware costs.
+
+Explain exactly what the software architecture achieves.
+
+---
+
+# PART 8 — SCALABILITY
+
+Requirement:
+
+"cost-effective, scalable, and suitable for deployment across remote border locations and strategic installations."
+
+Audit:
+
+- camera architecture
+- worker architecture
+- database
+- API
+- WebSocket
+- Docker
+- configuration
+- multi-camera support
+- resource isolation
+- model loading
+- concurrency
+
+IMPORTANT:
+
+Separate:
+
+ACTUALLY TESTED
+
+from:
+
+ARCHITECTURALLY POSSIBLE
+
+from:
+
+PROJECTED / THEORETICAL
+
+Do not call projected multi-camera capacity "verified scalability."
+
+If multi-camera load testing has not been performed, explicitly state:
+
+"NOT VERIFIED UNDER LOAD"
+
+---
+
+# PART 9 — COMMAND AND CONTROL INTEGRATION
+
+Requirement:
+
+"Support integration with existing command and control systems."
+
+Audit:
+
+- REST APIs
+- WebSocket APIs
+- event APIs
+- alert APIs
+- camera APIs
+- investigation APIs
+- evidence/report APIs
+
+Determine whether external systems can consume events/alerts.
+
+Verify authentication/authorization if implemented.
+
+Provide:
+
+Integration capability:
+PASS / PARTIAL / FAIL
+
+---
+
+# PART 10 — SITUATIONAL AWARENESS
+
+Verify the Command Center.
+
+Check whether it provides:
+
+- camera status
+- active alerts
+- event timeline
+- severity
+- locations
+- zones
+- recent activity
+- live status
+- investigation access
+- relevant AI profile/model information
+
+Perform actual UI verification.
+
+Do not judge based only on React component existence.
+
+---
+
+# PART 11 — INVESTIGATION AND EVIDENCE
+
+Although not explicitly listed in every bullet of the SIH requirement, this is part of our IBVAP operational solution.
+
+Verify:
+
+Event
+→ Investigation Case
+→ Evidence
+→ SHA-256
+→ Tamper verification
+→ Report
+
+Test the actual workflow.
+
+Verify:
+
+- case creation
+- event association
+- evidence creation
+- checksum creation
+- checksum verification
+- tamper detection
+- report generation
+- CSV export
+
+---
+
+# PART 12 — DATABASE / PERSISTENCE AUDIT
+
+Verify that critical information survives application restart.
+
+Test persistence for:
+
+- cameras
+- zones
+- events
+- alerts
+- ANPR records
+- identities
+- behavior events
+- cases
+- evidence
+
+Do not mark persistence PASS simply because SQLAlchemy models exist.
+
+---
+
+# PART 13 — FAILURE AND ERROR HANDLING
+
+For every major feature, test at least one failure case.
+
+Examples:
+
+- camera disconnected
+- invalid RTSP
+- missing video
+- invalid AI profile
+- corrupted video
+- OCR failure
+- unknown face
+- no detections
+- invalid zone
+- WebSocket disconnected
+
+Report whether the system:
+
+- crashes
+- retries
+- logs error
+- shows UI error
+- recovers
+
+---
+
+# PART 14 — SECURITY / PRIVACY AUDIT
+
+Check:
+
+- credentials redaction
+- face identity privacy
+- API authentication if implemented
+- file upload validation
+- path traversal protection
+- evidence integrity
+- sensitive data exposure
+- logs containing secrets
+
+Do not claim security compliance unless actually verified.
+
+---
+
+# PART 15 — PERFORMANCE AUDIT
+
+Use the existing YOLO26S / YOLO26M benchmark knowledge, but do not fabricate new numbers.
+
+If running new tests, measure:
+
+- input FPS
+- processed FPS
+- total processing time
+- real-time factor
+- detection count
+- track count
+- event count
+- memory where practical
+
+Separate:
+
+YOLO inference performance
+
+from:
+
+end-to-end pipeline performance.
+
+Do not confuse them.
+
+---
+
+# PART 16 — REQUIREMENT TRACEABILITY MATRIX
+
+Create a final table with EXACTLY this structure:
+
+| SIH Requirement | Feature | Code Exists | Connected | Runtime Tested | Result | Evidence | Gap |
+|---|---|---:|---:|---:|---|---|---|
+| Human detection | ... | YES | YES | YES | PASS | ... | ... |
+| Human tracking | ... | YES | YES | YES | PASS | ... | ... |
+| Vehicle detection | ... | ... | ... | ... | ... | ... | ... |
+| Vehicle classification | ... | ... | ... | ... | ... | ... | ... |
+| Face detection | ... | ... | ... | ... | ... | ... | ... |
+| Facial recognition | ... | ... | ... | ... | ... | ... | ... |
+| ANPR | ... | ... | ... | ... | ... | ... | ... |
+| Virtual fence intrusion | ... | ... | ... | ... | ... | ... | ... |
+| Suspicious activity | ... | ... | ... | ... | ... | ... | ... |
+| Night-time movement | ... | ... | ... | ... | ... | ... | ... |
+| Real-time alerts | ... | ... | ... | ... | ... | ... | ... |
+| Event logging | ... | ... | ... | ... | ... | ... | ... |
+| Existing CCTV integration | ... | ... | ... | ... | ... | ... | ... |
+| AI/ML/CV/video analytics | ... | ... | ... | ... | ... | ... | ... |
+| Situational awareness | ... | ... | ... | ... | ... | ... | ... |
+| Command/control integration | ... | ... | ... | ... | ... | ... | ... |
+| Cost effectiveness | ... | ... | ... | ... | ... | ... | ... |
+| Scalability | ... | ... | ... | ... | ... | ... | ... |
+
+---
+
+# RESULT DEFINITIONS
+
+Use ONLY these result categories:
+
+PASS
+= Feature exists, is connected, and has runtime evidence.
+
+PARTIAL
+= Feature exists but has limitations, incomplete integration, or insufficient runtime verification.
+
+FAIL
+= Feature is implemented but does not work correctly.
+
+NOT IMPLEMENTED
+= Required capability does not actually exist.
+
+NOT VERIFIED
+= Capability may exist, but the environment did not allow meaningful runtime testing.
+
+---
+
+# CRITICAL RULE
+
+DO NOT confuse:
+
+"Code exists"
+
+with:
+
+"Feature works."
+
+For every feature, answer separately:
+
+1. Code exists?
+2. Connected?
+3. Runtime tested?
+4. Actually works?
+
+---
+
+# REQUIRED TESTING PRIORITY
+
+Use existing project assets first.
+
+Look for:
+
+- existing test videos
+- existing acceptance videos
+- existing ANPR fixtures
+- existing face fixtures
+- existing camera simulator
+- existing webcam support
+- existing zones
+- existing test scripts
+
+Do not download random datasets unless absolutely necessary.
+
+Do not create fake test results.
+
+If a required real-world test cannot be performed, clearly report:
+
+NOT VERIFIED
+
+and explain why.
+
+---
+
+# FINAL REPORT
+
+Produce:
+
+## 1. Executive Summary
+
+Example:
+
+Total requirements: XX
+
+PASS: XX
+PARTIAL: XX
+FAIL: XX
+NOT IMPLEMENTED: XX
+NOT VERIFIED: XX
+
+## 2. Requirement Traceability Matrix
+
+Use the required table.
+
+## 3. Runtime Test Evidence
+
+For each tested feature provide:
+
+Input
+→ Processing
+→ Output
+→ Evidence
+
+## 4. Broken / Missing Features
+
+List ONLY actual gaps.
+
+For each:
+
+Feature
+Problem
+Root cause
+Recommended fix
+Priority
+
+Priority:
+
+P0 = blocks SIH demonstration
+P1 = important
+P2 = improvement
+
+## 5. SIH Demo Readiness
+
+Give:
+
+READY
+or
+READY WITH FIXES
+or
+NOT READY
+
+Explain why.
+
+## 6. Recommended Next Phase
+
+Do NOT automatically implement fixes.
+
+Only recommend the next phase based on the audit.
+
+STOP after the audit report.
+
+DO NOT modify production code unless absolutely required to run a test.
+
+DO NOT silently fix issues during the audit.
+
+The purpose of this phase is to discover the TRUE current state of IBVAP.
